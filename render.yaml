@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: wood-defect-detection-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: uvicorn src.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: WOOD_MODEL_PATH
+        value: models/best.onnx
+      - key: WOOD_MODEL_VERSION
+        value: wood-yolo26n-onnx
+      - key: AUTO_SEED_SAMPLE_DATA
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false

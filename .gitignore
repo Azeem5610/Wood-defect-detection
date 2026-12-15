@@ -9,6 +9,8 @@ dataset/raw/*
 runs/
 data/
 *.pt
+*.onnx
+!models/best.onnx
 
 .ipynb_checkpoints/
 .env

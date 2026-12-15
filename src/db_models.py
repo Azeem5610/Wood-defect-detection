@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, Float, ForeignKey, Index, Integer, String, Uuid
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, LargeBinary, String, Uuid, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -22,6 +22,11 @@ class Inspection(Base):
     original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
     original_image_path: Mapped[str] = mapped_column(String(1024), nullable=False)
     annotated_image_path: Mapped[str] = mapped_column(String(1024), nullable=False)
+    original_image_bytes: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
+    annotated_image_bytes: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
+    is_sample: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
     model_version: Mapped[str] = mapped_column(String(128), nullable=False)
     confidence_threshold: Mapped[float] = mapped_column(Float, nullable=False)
     image_width: Mapped[int] = mapped_column(Integer, nullable=False)
